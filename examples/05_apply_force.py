@@ -14,8 +14,12 @@ robot.controller_switcher_client.switch_controller("cartesian_impedance_controll
 
 # %%
 # Be sure that we are working in local coordinates
-robot.cartesian_controller_parameters_client.set_parameters([("use_local_jacobian", True)])
+robot.cartesian_controller_parameters_client.set_parameters(
+    [("use_local_jacobian", True)]
+)
 
 # %%
 # Push with one newton in the z-direction w.r.t. the end effector
-robot.set_target_wrench(force=np.array([0.0, 0.0, 1.0]), torque=np.array([0.0, 0.0, 0.0]))
+robot.set_target_wrench(
+    force=np.array([0.0, 0.0, 1.0]), torque=np.array([0.0, 0.0, 0.0])
+)

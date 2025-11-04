@@ -216,6 +216,38 @@ class SO101Config(RobotConfig):
     target_frame: str = "Fixed_Gripper"
 
 
+@dataclass
+class URConfig(RobotConfig):
+    """Configuration specific to Universal Robots (UR).
+
+    Provides default values for frame names, joint names, and home configuration
+    for UR robots (e.g., UR3, UR5, UR10, UR16, UR20, UR30).
+    """
+
+    joint_names: list = field(
+        default_factory=lambda: [
+            "shoulder_pan_joint",
+            "shoulder_lift_joint",
+            "elbow_joint",
+            "wrist_1_joint",
+            "wrist_2_joint",
+            "wrist_3_joint",
+        ]
+    )
+    home_config: list = field(
+        default_factory=lambda: [
+            0,
+            -np.pi / 2,
+            np.pi / 2,
+            0,
+            0,
+            0,
+        ]
+    )
+    base_frame: str = "base"
+    target_frame: str = "tool0"
+
+
 def make_robot_config(robot_type: str, **kwargs) -> RobotConfig:  # noqa: ANN003
     """Factory function to create robot configuration objects.
 
@@ -239,7 +271,9 @@ def make_robot_config(robot_type: str, **kwargs) -> RobotConfig:  # noqa: ANN003
         return IiwaConfig(**kwargs)
     elif robot_type == "so101":
         return SO101Config(**kwargs)
+    elif robot_type == "ur":
+        return URConfig(**kwargs)
     else:
         raise ValueError(
-            f"Unsupported robot type: {robot_type}. Supported types: franka, kinova, iiwa, so101"
+            f"Unsupported robot type: {robot_type}. Supported types: franka, kinova, iiwa, so101, ur"
         )
