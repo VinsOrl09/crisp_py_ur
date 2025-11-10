@@ -1,0 +1,13 @@
+controller: cartesian_impedance_controller
+timestamp: '2025-11-10T16:10:30.482461'
+parameters:
+  log.enabled: true
+  log.robot_state: true
+  log.control_values: true
+  task.k_pos_x: 500.0
+  task.k_pos_y: 500.0
+  task.k_pos_z: 500.0
+  task.k_rot_x: 30.0
+  task.k_rot_y: 30.0
+  task.k_rot_z: 30.0
+  use_gravity_compensation: false

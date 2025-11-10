@@ -13,6 +13,8 @@ print(robot.end_effector_pose)
 
 # Switch to Cartesian impedance controller
 
+robot.cartesian_controller_parameters_client.list_parameters()
+
 params = [
     ("log.enabled", True),
     ("log.robot_state", True),
@@ -25,8 +27,11 @@ params = [
     ("task.k_rot_z", 0.0),
     ("use_gravity_compensation", True),
 ]
-robot.cartesian_controller_parameters_client.set_parameters(params)
+
+
 robot.controller_switcher_client.switch_controller("cartesian_impedance_controller")
+robot.cartesian_controller_parameters_client.set_parameters(params)
+
 
 max_time = 20.0  # seconds
 start_time = time.time()
@@ -35,8 +40,8 @@ while time.time() - start_time < max_time:
 
 print("Shutting down the robot.")
 
-print("Going back home.")
-robot.home()
+# print("Going back home.")
+# robot.home()
 
 robot.shutdown()
 
